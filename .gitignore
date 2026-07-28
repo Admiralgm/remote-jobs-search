@@ -1,0 +1,24 @@
+# Tracker files (personal job application data)
+*TRACKER*
+*tracker*.txt
+*tracker*.json
+
+# Backup files
+*.bak
+*.bak.*
+*.tar.gz
+
+# Config files
+config.yaml
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
