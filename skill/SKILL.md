@@ -1,6 +1,6 @@
 ---
 name: remote-vacancies-search
-description: Scan remote job portals (excluding LinkedIn) for senior/ Director+/ C-level vacancies compatible with User's CV, score using 7-parameter vacancy-compatibility-scoring-engine V5.0.0, and produce color-coded tracker with source column.
+description: Scan remote job portals (excluding LinkedIn) for senior/ Director+/ C-level vacancies compatible with User's CV, score using 7-parameter vaccancy-compatibility-scoring-engine V5.0.0, and produce color-coded tracker with source column.
 version: "1.2.0"
 author: Hermes Agent
 tags:
@@ -12,8 +12,7 @@ tags:
   - scrapling
   - camoufox
 requires:
-  - vacancy-compatibility-scoring-engine
-  - general-job-scoring-engine
+  - vaccancy-compatibility-scoring-engine
   - scrapling
   - camoufox-browser
   - browser-automation-strategy
@@ -22,7 +21,7 @@ requires:
 # Remote Vacancies Search Skill
 
 ## Objective
-Automated scanning of remote job portals (excluding LinkedIn) to find senior/ Director+/ C-level vacancies compatible with the candidate profile, score them using the full 7-parameter vacancy-compatibility-scoring-engine, and produce a color-coded tracker file with source attribution.
+Automated scanning of remote job portals (excluding LinkedIn) to find senior/ Director+/ C-level vacancies compatible with the candidate profile, score them using the full 7-parameter vaccancy-compatibility-scoring-engine, and produce a color-coded tracker file with source attribution.
 
 ## Candidate Profile (from CV_REPOSITORY_DATABASE.md)
 - **Name**: User
@@ -128,7 +127,7 @@ SENIOR_KEYWORDS = [
 1. Verify Camoufox server running on `http://localhost:9377`
 2. Check API health: `curl http://localhost:9377/health`
 3. Validate candidate profile loaded (CV_REPOSITORY_DATABASE.md)
-4. Load vacancy-compatibility-scoring-engine skill
+4. Load vaccancy-compatibility-scoring-engine skill
 5. Create output directory: `~/Downloads/DATA_REPOSITORY/WORKDIR/`
 
 ### Phase 1: Portal Scanning (SearXNG-First Strategy)
@@ -194,7 +193,7 @@ For each job passing triage:
 For each job with full JD (or substantial snippet):
 
 #### 3.1 Load Scoring Engine
-- Load `vacancy-compatibility-scoring-engine` skill (V5.0.0)
+- Load `vaccancy-compatibility-scoring-engine` skill (V5.0.0)
 - Parameters:
   - P1: Domain/Technical Fit (max 25)
   - P2: Seniority & Experience Volume (max 15)
@@ -300,8 +299,7 @@ DETAILED ENTRIES (sorted by score)
 - `~vicgoran/Downloads/DATA_REPOSITORY/WORKDIR/remote_job_portals.md` — portal list
 
 ### Required Skills (auto-loaded)
-- `vacancy-compatibility-scoring-engine` — 7-parameter scoring
-- `general-job-scoring-engine` — title-only rapid triage (5-param)
+- `vaccancy-compatibility-scoring-engine` — unified v7.0.0 scoring (8-param, all tracks)
 - `scrapling` — fast HTTP scraping fallback
 - `camoufox-browser` — stealth browser for JS portals
 - `browser-automation-strategy` — browser selection logic
@@ -329,12 +327,12 @@ prompt: |
   Run the remote-vacancies-search skill:
   1. Scan all portals in remote_job_portals.md (excluding LinkedIn)
   2. Find senior/Director+/C-level remote vacancies
-  3. Score using 7-parameter vacancy-compatibility-scoring-engine V5.0.0
+  3. Score using 7-parameter vaccancy-compatibility-scoring-engine V5.0.0
   4. Update REMOTE_VACANCIES_TRACKER.TXT with color coding + source column
   5. Limit LLM API calls to max 20 per minute
   6. Deliver results via Telegram
 deliver: "telegram"
-skills: ["remote-vacancies-search", "vacancy-compatibility-scoring-engine", "general-job-scoring-engine", "scrapling", "camoufox-browser"]
+skills: ["remote-vacancies-search", "vaccancy-compatibility-scoring-engine", "scrapling", "camoufox-browser"]
 model: {model: "openrouter/anthropic/claude-sonnet-4", provider: "openrouter"}
 ```
 
@@ -396,6 +394,15 @@ model: {model: "openrouter/anthropic/claude-sonnet-4", provider: "openrouter"}
 - Detail page: Full JD accessible (after Cloudflare)
 
 ## Error Handling & Retry Logic
+- **2026-08-21 session lessons:**
+  - SearXNG can be fully down ("All providers failed") — `web_search_plus` with auto-routing (Serper) is a working fallback; `provider: "searxng"` returned errors all session.
+  - Ashby boards: no orgId/API needed — `curl https://jobs.ashbyhq.com/{slug}` HTML contains `"title":"..."` JSON strings (RSC payload); extract senior titles with regex directly. Works for elevenlabs, cohere, clickhouse, synthesia, siena.
+  - Lever postings API now returns 401 (v1) — use Google search `site:lever.co/{board}` or company careers pages instead.
+  - Remotive category pages (`/remote-jobs/management` etc.) return 404 or empty SPA shells — **RSS feed is the only reliable Remotive source**.
+  - Careervault.io: Cloudflare challenge does NOT auto-resolve even in Camoufox (multiple re-navigations, 60s+ waits). Use Google/SearXNG snippets or syndicated copies (startup.jobs, dynamitejobs) for the JD instead.
+  - BCD Travel careers (jobs.bcdtravel.com, SuccessFactors) is curl-friendly — direct JD extraction works.
+  - Greenhouse boards remain the most reliable ATS source (content=true gives full JDs).
+  - Camoufox may be broken by stale profiles after binary update — see camoufox-browser skill "Camoufox binary updated but profiles stale" section for the exact fix (delete ~/.camofox/profiles/* older than current version.json, restart server).
 - Browser navigation timeout: 60 seconds
 - Retry failed portal: 2x with 30s delay
 - Camoufox crash: restart server, continue from last portal
