@@ -296,7 +296,7 @@ DETAILED ENTRIES (sorted by score)
 
 ### Required Files
 - `~/CV_REPOSITORY_DATABASE.md` — candidate profile
-- `~vicgoran/Downloads/DATA_REPOSITORY/WORKDIR/remote_job_portals.md` — portal list
+- `~/Downloads/DATA_REPOSITORY/WORKDIR/remote_job_portals.md` — portal list
 
 ### Required Skills (auto-loaded)
 - `vaccancy-compatibility-scoring-engine` — unified v7.0.0 scoring (8-param, all tracks)
