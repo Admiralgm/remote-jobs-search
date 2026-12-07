@@ -69,4 +69,4 @@ engines:
     disabled: false
 ```
 
-Then restart: `docker restart searxng`
+Then restart: `~/searxng-native/searxng.sh restart`

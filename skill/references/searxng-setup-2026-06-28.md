@@ -6,7 +6,7 @@
 - **Search API**: `curl "http://localhost:8888/search?q={query}&format=json"` — returns JSON with results array
 
 ## Configuration Notes
-- SearXNG runs in Docker container managed by user (settings.yml at `~/hermes-workspace/searxng/settings.yml`)
+- SearXNG runs **natively from a venv** (NOT Docker, as of 2026-09-26). Manage it with `~/searxng-native/searxng.sh start|stop|restart|status|logs`. Live config: `~/searxng-native/config/settings.yml`
 - No authentication required for local instance
 - Proxies requests through meta-search aggregator, bypassing Cloudflare and SPA issues
 - **Critical**: Use `provider: "searxng"` in `web_search_plus` tool calls
